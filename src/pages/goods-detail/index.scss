@@ -1,0 +1,234 @@
+.goods-detail-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 70px;
+
+  .content-scroll {
+    height: calc(100vh - 70px);
+
+    .goods-swiper {
+      .swiper-image {
+        width: 100%;
+        height: 375px;
+      }
+    }
+
+    .price-section {
+      background-color: #fff;
+      padding: 15px;
+
+      .price-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+
+        .original-price {
+          font-size: 14px;
+          color: #999;
+          text-decoration: line-through;
+          margin: 0 10px;
+        }
+      }
+
+      .sales-info {
+        display: flex;
+        justify-content: space-between;
+
+        .sales-text, .stock-text {
+          font-size: 12px;
+          color: #999;
+        }
+      }
+    }
+
+    .goods-info-section {
+      background-color: #fff;
+      padding: 0 15px 15px;
+
+      .goods-title {
+        display: block;
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        line-height: 1.5;
+        margin-bottom: 8px;
+      }
+
+      .goods-subtitle {
+        font-size: 13px;
+        color: #999;
+      }
+    }
+
+    .service-section {
+      background-color: #fff;
+      margin-top: 10px;
+      padding: 15px;
+
+      .service-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+
+        .service-item {
+          display: flex;
+          align-items: center;
+
+          .service-text {
+            font-size: 12px;
+            color: #666;
+            margin-left: 5px;
+          }
+        }
+      }
+    }
+
+    .spec-section {
+      background-color: #fff;
+      margin-top: 10px;
+      padding: 15px;
+
+      .spec-row {
+        margin-bottom: 15px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .spec-name {
+          font-size: 14px;
+          color: #333;
+          margin-bottom: 10px;
+          display: block;
+        }
+
+        .spec-options {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+
+          .spec-option {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+
+            &.active {
+              border-color: #fa2c19;
+              background-color: #fff5f5;
+
+              .option-text {
+                color: #fa2c19;
+              }
+            }
+
+            .option-text {
+              font-size: 13px;
+              color: #666;
+            }
+          }
+        }
+
+        .num-control {
+          display: flex;
+          align-items: center;
+          border: 1px solid #ddd;
+          border-radius: 4px;
+          width: fit-content;
+
+          .num-btn {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #666;
+            background-color: #f5f5f5;
+          }
+
+          .num-value {
+            width: 50px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #333;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+          }
+        }
+      }
+    }
+
+    .detail-section {
+      background-color: #fff;
+      margin-top: 10px;
+      padding: 15px;
+
+      .section-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .detail-content {
+        .detail-image {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+
+    .action-icons {
+      display: flex;
+      margin-right: 15px;
+
+      .action-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-right: 20px;
+
+        .action-text {
+          font-size: 10px;
+          color: #666;
+          margin-top: 2px;
+        }
+      }
+    }
+
+    .action-btns {
+      flex: 1;
+      display: flex;
+      gap: 10px;
+
+      .cart-btn {
+        flex: 1;
+        background: linear-gradient(90deg, #ffc107 0%, #ff9800 100%);
+        border: none;
+      }
+
+      .buy-btn {
+        flex: 1;
+        background: linear-gradient(90deg, #fa2c19 0%, #ff6b6b 100%);
+        border: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+.category-page {
+  height: 100vh;
+  background-color: #f5f5f5;
+
+  .category-layout {
+    display: flex;
+    height: 100%;
+
+    .left-nav {
+      width: 100px;
+      background-color: #fff;
+      border-right: 1px solid #eee;
+
+      .nav-scroll {
+        height: 100%;
+
+        .nav-item {
+          padding: 20px 10px;
+          text-align: center;
+          border-left: 3px solid transparent;
+          transition: all 0.3s;
+
+          &.active {
+            background-color: #f5f5f5;
+            border-left-color: #fa2c19;
+
+            .nav-text {
+              color: #fa2c19;
+              font-weight: bold;
+            }
+          }
+
+          .nav-text {
+            font-size: 14px;
+            color: #666;
+          }
+        }
+      }
+    }
+
+    .right-content {
+      flex: 1;
+
+      .content-scroll {
+        height: 100%;
+        padding: 15px;
+
+        .sub-category {
+          background-color: #fff;
+          border-radius: 10px;
+          padding: 15px;
+          margin-bottom: 15px;
+
+          .category-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+          }
+
+          .sub-grid {
+            display: flex;
+            flex-wrap: wrap;
+
+            .sub-item {
+              width: 33.33%;
+              text-align: center;
+              padding: 10px 0;
+
+              .sub-image {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 5px;
+              }
+
+              .sub-name {
+                font-size: 12px;
+                color: #666;
+              }
+            }
+          }
+        }
+
+        .recommend-section {
+          background-color: #fff;
+          border-radius: 10px;
+          padding: 15px;
+
+          .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+          }
+
+          .goods-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            .goods-item {
+              width: calc(50% - 5px);
+
+              .goods-image {
+                width: 100%;
+                height: 120px;
+                border-radius: 8px;
+              }
+
+              .goods-info {
+                padding: 8px 0;
+
+                .goods-title {
+                  display: block;
+                  font-size: 12px;
+                  color: #333;
+                  margin: 5px 0;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
