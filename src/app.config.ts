@@ -6,6 +6,7 @@ export default defineAppConfig({
     'pages/user/index',
     'pages/search/index',
     'pages/goods-detail/index',
+    'pages/login/index',
   ],
   window: {
     backgroundTextStyle: 'light',

@@ -1,15 +1,15 @@
-import { useState } from 'react'
 import Taro from '@tarojs/taro'
 import { View, Text, Image } from '@tarojs/components'
-import { Cell, Icon, Badge, Button, Avatar } from '@nutui/nutui-react-taro'
+import { Cell, Icon, Badge, Button, Avatar, Dialog } from '@nutui/nutui-react-taro'
+import { useUserStore } from '../../hooks/useUserStore'
 import './index.scss'
 
 const orderMenu = [
-  { id: 1, name: '待付款', icon: 'https://img11.360buyimg.com/jdphoto/s40x40_jfs/t1/122016/33/6657/2752/5f0692aaE870bf6af/2bd3e9c240c73a94.png', badge: 2 },
-  { id: 2, name: '待发货', icon: 'https://img11.360buyimg.com/jdphoto/s40x40_jfs/t1/122016/33/6657/2752/5f0692aaE870bf6af/2bd3e9c240c73a94.png', badge: 0 },
-  { id: 3, name: '待收货', icon: 'https://img11.360buyimg.com/jdphoto/s40x40_jfs/t1/122016/33/6657/2752/5f0692aaE870bf6af/2bd3e9c240c73a94.png', badge: 1 },
-  { id: 4, name: '待评价', icon: 'https://img11.360buyimg.com/jdphoto/s40x40_jfs/t1/122016/33/6657/2752/5f0692aaE870bf6af/2bd3e9c240c73a94.png', badge: 0 },
-  { id: 5, name: '退款/售后', icon: 'https://img11.360buyimg.com/jdphoto/s40x40_jfs/t1/122016/33/6657/2752/5f0692aaE870bf6af/2bd3e9c240c73a94.png', badge: 0 },
+  { id: 1, name: '待付款', icon: require('../../assets/images/user/order-icon.png'), badge: 2 },
+  { id: 2, name: '待发货', icon: require('../../assets/images/user/order-icon.png'), badge: 0 },
+  { id: 3, name: '待收货', icon: require('../../assets/images/user/order-icon.png'), badge: 1 },
+  { id: 4, name: '待评价', icon: require('../../assets/images/user/order-icon.png'), badge: 0 },
+  { id: 5, name: '退款/售后', icon: require('../../assets/images/user/order-icon.png'), badge: 0 },
 ]
 
 const serviceMenu = [
@@ -24,22 +24,26 @@ const serviceMenu = [
 ]
 
 export default function User() {
-  const [isLogin, setIsLogin] = useState(false)
-  const [userInfo, setUserInfo] = useState({
-    nickName: '微信用户',
-    avatarUrl: 'https://img11.360buyimg.com/jdphoto/s120x120_jfs/t1/122016/33/6657/2752/5f0692aaE870bf6af/2bd3e9c240c73a94.png'
-  })
+  const { isLogin, nickName, avatarUrl, logout } = useUserStore()
 
+  // 处理登录
   const handleLogin = () => {
-    Taro.getUserProfile({
-      desc: '用于完善用户资料',
-      success: (res) => {
-        setUserInfo(res.userInfo)
-        setIsLogin(true)
-        Taro.showToast({ title: '登录成功', icon: 'success' })
+    Taro.navigateTo({
+      url: '/pages/login/index'
+    })
+  }
+
+  // 处理退出登录
+  const handleLogout = () => {
+    Dialog.open('logout-dialog', {
+      title: '确认退出',
+      content: '退出后需要重新登录',
+      onConfirm: () => {
+        logout()
+        Dialog.close('logout-dialog')
       },
-      fail: () => {
-        Taro.showToast({ title: '登录失败', icon: 'none' })
+      onCancel: () => {
+        Dialog.close('logout-dialog')
       }
     })
   }
@@ -48,6 +52,9 @@ export default function User() {
     Taro.showToast({ title: `点击了${name}`, icon: 'none' })
   }
 
+  // 默认头像
+  const defaultAvatar = require('../../assets/images/user/avatar.png')
+
   return (
     <View className='user-page'>
       {/* 用户信息区域 */}
@@ -55,13 +62,13 @@ export default function User() {
         <View className='user-info'>
           <Avatar
             size='large'
-            url={userInfo.avatarUrl}
+            url={avatarUrl || defaultAvatar}
             onClick={() => !isLogin && handleLogin()}
           />
           <View className='user-detail'>
             {isLogin ? (
               <>
-                <Text className='user-name'>{userInfo.nickName}</Text>
+                <Text className='user-name'>{nickName || '微信用户'}</Text>
                 <Text className='user-level'>普通会员</Text>
               </>
             ) : (
@@ -137,6 +144,18 @@ export default function User() {
         </View>
       </View>
 
+      {/* 退出登录按钮 */}
+      {isLogin && (
+        <View className='logout-section'>
+          <Button
+            className='logout-btn'
+            onClick={handleLogout}
+          >
+            退出登录
+          </Button>
+        </View>
+      )}
+
       {/* 推荐卡片 */}
       <View className='recommend-card'>
         <View className='card-header'>
@@ -158,6 +177,9 @@ export default function User() {
           </View>
         </View>
       </View>
+
+      {/* 退出确认对话框 */}
+      <Dialog id='logout-dialog' />
     </View>
   )
 }

@@ -3,13 +3,13 @@ import Taro from '@tarojs/taro'
 import './app.scss'
 
 class App extends Component {
-  componentDidMount () {
+  componentDidMount() {
     console.log('App launched')
   }
 
-  componentDidShow () {}
+  componentDidShow() {}
 
-  componentDidHide () {}
+  componentDidHide() {}
 
   render() {
     return this.props.children

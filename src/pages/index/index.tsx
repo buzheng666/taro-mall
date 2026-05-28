@@ -13,31 +13,31 @@ import {
 } from '@nutui/nutui-react-taro'
 import './index.scss'
 
-// 模拟数据
+// 本地图片资源
 const bannerList = [
-  { id: 1, image: 'https://img10.360buyimg.com/babel/s700x360_jfs/t1/213455/16/15257/223191/6231e60dEdd97bfa8/1e114fda9c7e417b.jpg!q70!cc_1x1' },
-  { id: 2, image: 'https://img11.360buyimg.com/pop/s700x360_jfs/t1/208649/30/15644/223185/6231e62dE8b4d8a0f/3c3c5b6e9c7e417b.jpg!q70!cc_1x1' },
-  { id: 3, image: 'https://img12.360buyimg.com/pop/s700x360_jfs/t1/110520/15/24683/223191/6231e60dEdd97bfa8/1e114fda9c7e417b.jpg!q70!cc_1x1' },
+  { id: 1, image: require('../../assets/images/banner/banner1.jpg') },
+  { id: 2, image: require('../../assets/images/banner/banner2.jpg') },
+  { id: 3, image: require('../../assets/images/banner/banner3.jpg') },
 ]
 
 const categoryList = [
-  { id: 1, name: '手机数码', icon: 'https://img11.360buyimg.com/focus/s140x140_jfs/t1/131027/4/23790/6709/6231e6a2Edd97bfa8/1e114fda9c7e417b.png' },
-  { id: 2, name: '电脑办公', icon: 'https://img13.360buyimg.com/focus/s140x140_jfs/t1/110520/15/24683/6709/6231e6a2Edd97bfa8/1e114fda9c7e417b.png' },
-  { id: 3, name: '家用电器', icon: 'https://img10.360buyimg.com/focus/s140x140_jfs/t1/213455/16/15257/6709/6231e6a2Edd97bfa8/1e114fda9c7e417b.png' },
-  { id: 4, name: '服饰内衣', icon: 'https://img11.360buyimg.com/focus/s140x140_jfs/t1/208649/30/15644/6709/6231e6a2Edd97bfa8/1e114fda9c7e417b.png' },
-  { id: 5, name: '美妆护肤', icon: 'https://img12.360buyimg.com/focus/s140x140_jfs/t1/131027/4/23790/6709/6231e6a2Edd97bfa8/1e114fda9c7e417b.png' },
-  { id: 6, name: '运动户外', icon: 'https://img13.360buyimg.com/focus/s140x140_jfs/t1/110520/15/24683/6709/6231e6a2Edd97bfa8/1e114fda9c7e417b.png' },
-  { id: 7, name: '食品生鲜', icon: 'https://img10.360buyimg.com/focus/s140x140_jfs/t1/213455/16/15257/6709/6231e6a2Edd97bfa8/1e114fda9c7e417b.png' },
-  { id: 8, name: '家居日用', icon: 'https://img11.360buyimg.com/focus/s140x140_jfs/t1/208649/30/15644/6709/6231e6a2Edd97bfa8/1e114fda9c7e417b.png' },
+  { id: 1, name: '手机数码', icon: require('../../assets/images/category/category1.png') },
+  { id: 2, name: '电脑办公', icon: require('../../assets/images/category/category2.png') },
+  { id: 3, name: '家用电器', icon: require('../../assets/images/category/category3.png') },
+  { id: 4, name: '服饰内衣', icon: require('../../assets/images/category/category4.png') },
+  { id: 5, name: '美妆护肤', icon: require('../../assets/images/category/category1.png') },
+  { id: 6, name: '运动户外', icon: require('../../assets/images/category/category2.png') },
+  { id: 7, name: '食品生鲜', icon: require('../../assets/images/category/category3.png') },
+  { id: 8, name: '家居日用', icon: require('../../assets/images/category/category4.png') },
 ]
 
 const goodsList = [
-  { id: 1, title: 'Apple iPhone 14 Pro Max 256GB 暗紫色', price: 8999, originalPrice: 9999, image: 'https://img10.360buyimg.com/n1/s450x450_jfs/t1/196317/32/13733/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '热销' },
-  { id: 2, title: '小米13 Pro 12GB+256GB 陶瓷白', price: 4999, originalPrice: 5499, image: 'https://img11.360buyimg.com/n1/s450x450_jfs/t1/208649/30/15644/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '新品' },
-  { id: 3, title: '华为Mate 60 Pro 12GB+512GB 雅川青', price: 6999, originalPrice: 7999, image: 'https://img12.360buyimg.com/n1/s450x450_jfs/t1/131027/4/23790/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '爆款' },
-  { id: 4, title: '索尼WH-1000XM5 头戴式降噪耳机', price: 2499, originalPrice: 2999, image: 'https://img13.360buyimg.com/n1/s450x450_jfs/t1/110520/15/24683/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '特惠' },
-  { id: 5, title: '戴森V15 Detect Fluffy无绳吸尘器', price: 4990, originalPrice: 5990, image: 'https://img10.360buyimg.com/n1/s450x450_jfs/t1/196317/32/13733/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '推荐' },
-  { id: 6, title: 'Nintendo Switch OLED版 游戏机', price: 2099, originalPrice: 2599, image: 'https://img11.360buyimg.com/n1/s450x450_jfs/t1/208649/30/15644/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '热销' },
+  { id: 1, title: 'Apple iPhone 14 Pro Max 256GB 暗紫色', price: 8999, originalPrice: 9999, image: require('../../assets/images/goods/goods1.jpg'), tag: '热销' },
+  { id: 2, title: '小米13 Pro 12GB+256GB 陶瓷白', price: 4999, originalPrice: 5499, image: require('../../assets/images/goods/goods2.jpg'), tag: '新品' },
+  { id: 3, title: '华为Mate 60 Pro 12GB+512GB 雅川青', price: 6999, originalPrice: 7999, image: require('../../assets/images/goods/goods3.jpg'), tag: '爆款' },
+  { id: 4, title: '索尼WH-1000XM5 头戴式降噪耳机', price: 2499, originalPrice: 2999, image: require('../../assets/images/goods/goods4.jpg'), tag: '特惠' },
+  { id: 5, title: '戴森V15 Detect Fluffy无绳吸尘器', price: 4990, originalPrice: 5990, image: require('../../assets/images/goods/goods1.jpg'), tag: '推荐' },
+  { id: 6, title: 'Nintendo Switch OLED版 游戏机', price: 2099, originalPrice: 2599, image: require('../../assets/images/goods/goods2.jpg'), tag: '热销' },
 ]
 
 export default function Index() {
@@ -65,16 +65,32 @@ export default function Index() {
     })
   }
 
+  const goToMessage = () => {
+    Taro.showToast({ title: '消息功能开发中', icon: 'none' })
+  }
+
   return (
     <View className='index-page'>
+      {/* 自定义导航栏 */}
+      <View className='custom-nav-bar'>
+        <View className='nav-bar-content'>
+          <Text className='nav-title'>商城</Text>
+        </View>
+      </View>
+
       {/* 搜索栏 */}
       <View className='search-header'>
-        <SearchBar
-          value={searchValue}
-          placeholder='搜索商品'
-          onChange={(value) => setSearchValue(value)}
-          onSearch={onSearch}
-        />
+        <View className='search-wrapper'>
+          <SearchBar
+            value={searchValue}
+            placeholder='搜索商品'
+            onChange={(value) => setSearchValue(value)}
+            onSearch={onSearch}
+          />
+        </View>
+        <View className='capsule-btn' onClick={goToMessage}>
+          <Text className='capsule-icon'>💬</Text>
+        </View>
       </View>
 
       <ScrollView scrollY className='content-scroll'>
@@ -117,7 +133,7 @@ export default function Index() {
         <View className='section flash-sale'>
           <View className='section-header'>
             <Text className='section-title'>限时秒杀</Text>
-            <Text className='section-more'>更多 ></Text>
+            <Text className='section-more'>更多 &gt;</Text>
           </View>
           <ScrollView scrollX className='flash-list'>
             {goodsList.slice(0, 4).map((item) => (
@@ -140,7 +156,7 @@ export default function Index() {
               <View key={item.id} className='goods-item' onClick={() => goToDetail(item.id)}>
                 <Image className='goods-image' src={item.image} mode='aspectFill' />
                 <View className='goods-info'>
-                  <Tag type='danger' size='small'>{item.tag}</Tag>
+                  <Tag type='danger'>{item.tag}</Tag>
                   <Text className='goods-title'>{item.title}</Text>
                   <View className='goods-price-row'>
                     <Price price={item.price} size='normal' needSymbol thousands />

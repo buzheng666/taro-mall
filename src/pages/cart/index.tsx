@@ -21,7 +21,7 @@ const mockCartData: CartItem[] = [
     spec: '暗紫色, 256GB',
     price: 8999,
     num: 1,
-    image: 'https://img10.360buyimg.com/n1/s450x450_jfs/t1/196317/32/13733/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg',
+    image: require('../../assets/images/goods/goods1.jpg'),
     selected: false,
   },
   {
@@ -30,7 +30,7 @@ const mockCartData: CartItem[] = [
     spec: '陶瓷白, 12GB+256GB',
     price: 4999,
     num: 2,
-    image: 'https://img11.360buyimg.com/n1/s450x450_jfs/t1/208649/30/15644/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg',
+    image: require('../../assets/images/goods/goods2.jpg'),
     selected: false,
   },
   {
@@ -39,7 +39,7 @@ const mockCartData: CartItem[] = [
     spec: '黑色',
     price: 2499,
     num: 1,
-    image: 'https://img13.360buyimg.com/n1/s450x450_jfs/t1/110520/15/24683/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg',
+    image: require('../../assets/images/goods/goods4.jpg'),
     selected: false,
   },
 ]

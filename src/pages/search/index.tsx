@@ -9,9 +9,9 @@ const hotSearch = ['iPhone 14', '小米13', '华为Mate60', 'AirPods', 'iPad', '
 const historySearch = ['手机', '耳机', '笔记本电脑']
 
 const searchResults = [
-  { id: 1, title: 'Apple iPhone 14 Pro Max 256GB 暗紫色', price: 8999, originalPrice: 9999, image: 'https://img10.360buyimg.com/n1/s450x450_jfs/t1/196317/32/13733/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '热销', sales: 10000 },
-  { id: 2, title: '小米13 Pro 12GB+256GB 陶瓷白', price: 4999, originalPrice: 5499, image: 'https://img11.360buyimg.com/n1/s450x450_jfs/t1/208649/30/15644/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '新品', sales: 5000 },
-  { id: 3, title: '华为Mate 60 Pro 12GB+512GB 雅川青', price: 6999, originalPrice: 7999, image: 'https://img12.360buyimg.com/n1/s450x450_jfs/t1/131027/4/23790/148238/60f4ea28Edd97bfa8/1e114fda9c7e417b.jpg', tag: '爆款', sales: 8000 },
+  { id: 1, title: 'Apple iPhone 14 Pro Max 256GB 暗紫色', price: 8999, originalPrice: 9999, image: require('../../assets/images/goods/goods1.jpg'), tag: '热销', sales: 10000 },
+  { id: 2, title: '小米13 Pro 12GB+256GB 陶瓷白', price: 4999, originalPrice: 5499, image: require('../../assets/images/goods/goods2.jpg'), tag: '新品', sales: 5000 },
+  { id: 3, title: '华为Mate 60 Pro 12GB+512GB 雅川青', price: 6999, originalPrice: 7999, image: require('../../assets/images/goods/goods3.jpg'), tag: '爆款', sales: 8000 },
 ]
 
 export default function Search() {
